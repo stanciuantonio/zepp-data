@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zepp-data"
+version = "0.2.0"
+description = "Read-only Python client for your own health data in the Zepp cloud (Amazfit devices)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Antonio Stanciu" }]
+keywords = ["zepp", "amazfit", "huami", "health", "wearables", "hrv", "sleep"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = ["requests>=2.31"]
+
+[project.urls]
+Repository = "https://github.com/stanciuantonio/zepp-data"
+
+[dependency-groups]
+dev = ["ruff>=0.6", "mypy>=1.11", "types-requests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["zepp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PL"]
+ignore = ["PLR2004"]
+
+[tool.mypy]
+strict = true
+files = ["zepp"]
